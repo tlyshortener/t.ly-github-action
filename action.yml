@@ -1,0 +1,43 @@
+name: "Shorten URL with T.LY"
+description: "Create a short T.LY link and expose it to the rest of your workflow."
+author: "T.LY"
+
+branding:
+  icon: "link"
+  color: "green"
+
+inputs:
+  api-token:
+    description: "T.LY API token. Store it in GitHub Actions secrets."
+    required: true
+  long-url:
+    description: "The destination URL to shorten."
+    required: true
+  domain:
+    description: "Optional T.LY custom short domain, including https://."
+    required: false
+  short-id:
+    description: "Optional custom back-half for the short link."
+    required: false
+  description:
+    description: "Optional description saved with the short link."
+    required: false
+  expire-at-datetime:
+    description: "Optional UTC expiration date in YYYY-MM-DD HH:MM:SS format."
+    required: false
+  public-stats:
+    description: "Allow the short link's statistics to be viewed publicly."
+    required: false
+    default: "false"
+
+outputs:
+  short-url:
+    description: "The newly created T.LY short URL."
+  short-id:
+    description: "The short link's back-half."
+  response:
+    description: "The complete JSON response from the T.LY API."
+
+runs:
+  using: "node24"
+  main: "dist/index.js"
